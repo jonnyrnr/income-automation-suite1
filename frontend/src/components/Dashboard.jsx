@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
+// Backend URL: set VITE_API_URL in frontend/.env.local, defaults to the local Flask server
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 export default function Dashboard() {
   const [devices, setDevices] = useState([]);
   const [earnings, setEarnings] = useState(0);
@@ -12,7 +15,7 @@ export default function Dashboard() {
 
   const fetchDevices = async () => {
     try {
-      const res = await axios.get('https://smartsync-backend.vercel.app/devices');
+      const res = await axios.get(`${API_URL}/devices`);
       setDevices(res.data);
     } catch (err) {
       console.error('Error fetching devices:', err);
@@ -21,7 +24,7 @@ export default function Dashboard() {
 
   const fetchEarnings = async () => {
     try {
-      const res = await axios.get('https://smartsync-backend.vercel.app/earnings');
+      const res = await axios.get(`${API_URL}/earnings`);
       setEarnings(res.data.total);
     } catch (err) {
       console.error('Error fetching earnings:', err);
